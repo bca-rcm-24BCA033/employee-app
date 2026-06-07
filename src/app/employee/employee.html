@@ -1,0 +1,50 @@
+<div class="container">
+
+<h2>Employee Directory</h2>
+
+<div class="form-box">
+
+<input 
+type="number" 
+placeholder="Enter ID"
+[(ngModel)]="emp.id">
+
+<input 
+type="text" 
+placeholder="Enter Name"
+[(ngModel)]="emp.name">
+
+<input 
+type="text" 
+placeholder="Enter Department"
+[(ngModel)]="emp.department">
+
+<button (click)="addEmployee()">
+Add Employee
+</button>
+
+</div>
+
+<table *ngIf="employees.length > 0">
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Department</th>
+</tr>
+
+<tr *ngFor="let e of employees">
+
+<td>{{e.id}}</td>
+<td>{{e.name}}</td>
+<td>{{e.department}}</td>
+
+</tr>
+
+</table>
+
+<p *ngIf="employees.length === 0">
+No Employees Available
+</p>
+
+</div>
